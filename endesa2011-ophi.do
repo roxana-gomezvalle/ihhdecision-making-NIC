@@ -418,34 +418,34 @@ sort ind_id
 /*====================================================================
                         7: Specifying control variables
 ====================================================================*/
-*----------------------7.1: No elegible women
+*----------------------7.1: No eligible women
 gen fem_eligible = (qhs3p05==2 & qhs3p03>=15 & qhs3p03<=49)
 bysort hh_id: egen hh_n_fem_eligible = sum(fem_eligible) 	
 gen no_fem_eligible = (hh_n_fem_eligible==0) 									
 lab var no_fem_eligible "Household has no eligible women"
 tab no_fem_eligible, miss
 
-*----------------------7.2: No elegible men 
+*----------------------7.2: No eligible men 
 gen male_eligible = men_MR
 bysort hh_id: egen hh_n_male_eligible = sum(male_eligible)  
 gen no_male_eligible =  (hh_n_male_eligible==0)
 lab var no_male_eligible "Household has no eligible man"
 tab no_male_eligible, miss
 
-*----------------------7.3: No elegible children under 5
-gen	child_eligible = (child_KR==1) 
-bysort	hh_id: egen hh_n_children_eligible = sum(child_eligible)  
-gen	no_child_eligible = (hh_n_children_eligible==0) 
+*----------------------7.3: No eligible children under 5
+gen child_eligible = (child_KR==1) 
+bysort hh_id: egen hh_n_children_eligible = sum(child_eligible)  
+gen no_child_eligible = (hh_n_children_eligible==0) 
 lab var no_child_eligible "Household has no children eligible"
 tab no_child_eligible, miss
 
-*----------------------7.4: No elegible men and women - Child mortality
-gen	no_adults_eligible = (no_fem_eligible==1 & no_male_eligible==1) 
+*----------------------7.4: No eligible men and women - Child mortality
+gen no_adults_eligible = (no_fem_eligible==1 & no_male_eligible==1) 
 lab var no_adults_eligible "Household has no eligible women or men"
 tab no_adults_eligible, miss 
 
-*----------------------7.5: No elegible children and women - Nutrition
-gen	no_child_fem_eligible = (no_child_eligible==1 & no_fem_eligible==1)
+*----------------------7.5: No eligible children and women - Nutrition
+gen no_child_fem_eligible = (no_child_eligible==1 & no_fem_eligible==1)
 lab var no_child_fem_eligible "Household has no children or women eligible"
 tab no_child_fem_eligible, miss 
 
